@@ -1,0 +1,16 @@
+{
+  "split": {
+    "seed": 20261212,
+    "n_classes": 43,
+    "n_rare_classes": 8,
+    "min_tracks_for_rare": 20,
+    "rare_feedback_tracks": 4,
+    "rare_decision_tracks": 4,
+    "rare_train_tracks": 2,
+    "common_holdout_fraction": 0.2
+  },
+  "arms": {
+    "synthetic_budget": 2000,
+    "real_ceiling_budget": 2000
+  }
+}

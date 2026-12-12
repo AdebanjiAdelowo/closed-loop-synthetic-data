@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# datasets, checkpoints and generated images never enter Git
+data/
+outputs/
+*.zip
+*.ppm
+*.pt
+*.pth
+*.npz
