@@ -2,13 +2,7 @@
 
 When is a generative model reliable enough to choose new training data from a classifier's failures?
 
-**Status: day 1 set-up. The protocol is a draft and there are no results.**
-
-| | |
-|---|---|
-| Done | Dataset indexing, track-level splits, leakage checks, draft protocol |
-| Not started | Image loading, classifier, generator, all experiments |
-| Protocol | [docs/PROTOCOL.md](docs/PROTOCOL.md) |
+The design, settings and decision rules are fixed in [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
 ## Use
 
@@ -20,7 +14,7 @@ uv run pytest
 With the official `GTSRB_Final_Training_Images.zip` (276 MB, [source](https://github.com/houbensebastian/GermanTrafficSignBenchmarks)) unpacked under `data/`:
 
 ```bash
-uv run python scripts/make_splits.py --images data/GTSRB/Final_Training/Images
+PYTHONPATH=src uv run python scripts/make_splits.py --images data/GTSRB/Final_Training/Images
 ```
 
 This writes `outputs/split.json` and stops if byte-identical images appear in different pools. `data/` and `outputs/` are ignored by Git. Run training on Kaggle; PyTorch is not a local dependency.

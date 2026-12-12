@@ -17,3 +17,5 @@ packages = ["src/clsd"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# macOS can mark .venv as hidden, and Python then ignores the editable-install .pth file
+pythonpath = ["src"]
