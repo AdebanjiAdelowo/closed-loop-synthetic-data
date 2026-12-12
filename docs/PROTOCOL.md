@@ -70,7 +70,7 @@ At most 15 Kaggle T4 GPU hours. Time 200 generator steps before the full run.
 
 ## 7. Open decisions before freezing
 
-- [ ] Thresholds in section 5 agreed (they are judgement calls)
+- [x] Thresholds in section 5 agreed on 12 December 2026, before any training (they are judgement calls)
 - [ ] Architecture, optimiser, step counts, augmentation list and guidance scale written down
 - [ ] Dataset licence question answered, or a decision recorded
 - [ ] Three papers read
