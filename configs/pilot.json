@@ -104,5 +104,23 @@
   "bootstrap": {
     "resamples": 10000,
     "interval": 0.95
+  },
+  "gate2_fix": {
+    "recognition": {
+      "guidance_scale": 3.0
+    },
+    "copying": {
+      "steps_factor": 0.5,
+      "dropout": 0.3
+    }
+  },
+  "gates": {
+    "room_points": 5,
+    "recognised_fraction": 0.8,
+    "recognised_classes": 6,
+    "max_copied_fraction": 0.3,
+    "gain_points": 2,
+    "max_overall_drop_points": 0.5,
+    "pivot_spread_points": 20
   }
 }

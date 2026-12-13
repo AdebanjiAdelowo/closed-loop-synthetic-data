@@ -168,4 +168,4 @@ Known weaknesses, accepted before training:
 
 ## 8. Change log
 
-Empty.
+- **2026-12-13, licence.** No dataset licence is stated by the official source and no reply to an enquiry has been received. Adebanji Adelowo decided to go ahead without a reply: private, non-commercial research use, no redistribution, and no GTSRB images shown publicly. This closes the open item in section 7. No setting or rule changed.

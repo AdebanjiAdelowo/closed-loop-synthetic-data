@@ -2,7 +2,8 @@
 
 Pools
   train     real data for every arm and for the generator
-  feedback  steers generation (failure-targeted arm) and nothing else
+  feedback  steers generation (failure-targeted arm) and gives the copying check its reference
+            distances; nothing is trained on it
   decision  judges the arms and nothing else
   hidden    withheld rare-class tracks: real-data ceiling (arm E) and audit classifier only
 """
