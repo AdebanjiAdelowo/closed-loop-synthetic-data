@@ -33,6 +33,7 @@ def test_all_arms_end_to_end(run):
         run.train_arm("C", 0)                                        # nothing selected yet
     run.gate1()
     run.time_generator(steps=2)
+    assert "decision" not in run.time_classifier(steps=2)            # timing never scores a model
     set_gate(run, "generator_timing", steps=4)                       # a tiny run is below 1,000 steps
     set_gate(run, "gate1", decision="NO_GO")
     with pytest.raises(RuntimeError, match="needs GO"):

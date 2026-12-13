@@ -12,7 +12,7 @@ from clsd.images import load_folder, save_data
 from clsd.pipeline import ARMS, Run
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-ap.add_argument("stage", choices=["prepare", "arm", "audit", "gate1", "time-generator", "generator", "candidates",
+ap.add_argument("stage", choices=["prepare", "arm", "audit", "gate1", "time-classifier", "time-generator", "generator", "candidates",
                                   "gate2", "visual", "select", "gate3", "hours"])
 ap.add_argument("--out", type=Path, default=Path("outputs"))
 ap.add_argument("--config", type=Path, default=Path("configs/pilot.json"))
@@ -51,6 +51,7 @@ elif args.stage in ("generator", "candidates", "gate2", "select"):
     {"generator": run.train_generator, "candidates": run.sample_candidates, "gate2": run.gate2,
      "select": run.select}[args.stage](args.fix)
 elif args.stage != "hours":
-    {"audit": run.train_audit, "gate1": run.gate1, "time-generator": run.time_generator, "gate3": run.gate3}[args.stage]()
+    {"audit": run.train_audit, "gate1": run.gate1, "time-classifier": run.time_classifier,
+     "time-generator": run.time_generator, "gate3": run.gate3}[args.stage]()
 if (run.out / "results").exists():
     print(f"GPU hours recorded so far: {run.gpu_hours():.2f}")

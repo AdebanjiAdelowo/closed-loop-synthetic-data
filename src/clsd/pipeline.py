@@ -149,6 +149,15 @@ class Run:
         return self.save("generator_timing", {"timed_steps": steps, "seconds_per_step": per_step,
                                               "steps": affordable_steps(per_step, g)}, g["seed"], started)
 
+    def time_classifier(self, steps=200):
+        """Seconds per step of an arm B run. The model is thrown away without being scored."""
+        c, (rows, _) = self.cfg["classifier"], self.data.training("B", self.cfg)
+        started = time.time()
+        train_classifier(self.data.images[rows], self.data.labels[rows], self.data.images[:0], self.data.labels[:0],
+                         self.n_classes, c | {"steps": steps}, 0, self.device)
+        return self.save("classifier_timing", {"timed_steps": steps,
+                                               "seconds_per_step": (time.time() - started) / steps}, 0, started)
+
     def generator_config(self, fix):
         g, rules = copy.deepcopy(self.cfg["generator"]), self.cfg["gate2_fix"]
         g["steps"] = self.load_result("generator_timing")["steps"]
