@@ -21,6 +21,22 @@ def run(*args):
     subprocess.run([sys.executable, *args], cwd=CODE, check=True)
 
 
+def bring_earlier_outputs():
+    """Copy the results, models and candidates of attached earlier jobs. They must share this job's split."""
+    split = json.load(open(f"{OUT}/split.json"))
+    for other in sorted(glob.glob(f"{INPUT}/**/outputs/split.json", recursive=True)):
+        if json.load(open(other)) != split:
+            raise SystemExit(f"{other} differs from this job's split")
+        for kind in ("results", "models", "candidates"):
+            for path in sorted(glob.glob(f"{os.path.dirname(other)}/{kind}/*")):
+                target = f"{OUT}/{kind}/{os.path.basename(path)}"
+                if os.path.exists(target):
+                    raise SystemExit(f"two earlier jobs both have {kind}/{os.path.basename(path)}")
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                shutil.copyfile(path, target)
+                print("from an earlier job:", f"{kind}/{os.path.basename(path)}", flush=True)
+
+
 def main():
     found = glob.glob(f"{INPUT}/**/plan.json", recursive=True)
     if len(found) != 1:
@@ -63,6 +79,8 @@ def main():
     if sizes != plan["expected_tracks"] or split["rare_classes"] != plan["expected_rare_classes"]:
         raise SystemExit(f"the split differs from the protocol: {split['rare_classes']} {sizes}")
 
+    if plan.get("earlier_jobs"):
+        bring_earlier_outputs()
     common = ["--out", OUT, "--config", plan["config"], "--device", plan["device"]]
     run("scripts/run.py", "prepare", "--images", images, *common)
     for stage in plan["stages"]:

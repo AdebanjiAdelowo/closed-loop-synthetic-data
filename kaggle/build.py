@@ -41,7 +41,7 @@ shutil.copy(ROOT / "kaggle/kernel.py", kernel / "kernel.py")
 (kernel / "kernel-metadata.json").write_text(json.dumps({
     "id": f"{OWNER}/clsd-{name}", "title": f"clsd-{name}", "code_file": "kernel.py", "language": "python",
     "kernel_type": "script", "is_private": True, "enable_gpu": plan["device"] == "cuda", "enable_internet": True,
-    "dataset_sources": [slug], "competition_sources": [], "kernel_sources": []}, indent=1))
+    "dataset_sources": [slug], "competition_sources": [], "kernel_sources": [f"{OWNER}/clsd-{job}" for job in plan.get("earlier_jobs", [])]}, indent=1))
 
 print("commit", plan["commit"])
 for p in sorted(out.rglob("*")):
