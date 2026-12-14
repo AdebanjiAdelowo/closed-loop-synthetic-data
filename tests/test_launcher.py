@@ -61,6 +61,15 @@ def test_gate_2_job_uses_the_earlier_gate_1_result(job):
     assert (out / "figures/closest_feature.png").exists() and (out / "candidates/candidates.npz").exists()
     assert not (out / "data.npz").exists()
 
+    stages_fix = json.loads((ROOT / "kaggle/plans/gate2-fix.json").read_text())["stages"]
+    done, fixed = job("fix", stages_fix, out)
+    assert done.returncode == 0, done.stderr
+    g = json.loads((fixed / "results/generator_copying.json").read_text())["generator"]
+    assert (g["steps"], g["dropout"], g["guidance_scale"]) == (2, 0.3, 1.5)          # half of the 4 tiny steps
+    assert json.loads((fixed / "results/visual.json").read_text())["passed"] is False
+    assert (fixed / "results/gate2.json").read_bytes() == (out / "results/gate2.json").read_bytes()
+    assert (fixed / "results/gate2_copying.json").exists() and (fixed / "figures/closest_feature_copying.png").exists()
+
     other = json.loads((first / "split.json").read_text())
     other["tracks"]["train"].pop()
     (first / "split.json").write_text(json.dumps(other))
