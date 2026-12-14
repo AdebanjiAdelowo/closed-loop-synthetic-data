@@ -5,6 +5,7 @@ Limit: 15 T4 GPU hours (protocol, section 6). Job time comes from `gpu_seconds` 
 | Date | Job | Result files | Job hours | Session hours | Running total (session) |
 |---|---|---|---:|---:|---:|
 | 2026-12-13 | Timing | `results/timing/` | 0.02 | 0.07 | 0.07 |
+| 2026-12-14 | Gate 1: A, B, E with 3 seeds | `results/gate1/` | 0.98 | 1.00 | 1.07 |
 
 ## Estimate from measured timings
 
@@ -20,3 +21,16 @@ Limit: 15 T4 GPU hours (protocol, section 6). Job time comes from `gpu_seconds` 
 | If Gate 1 is repeated | +2.1 |
 | If Gate 2 needs the longer fix | +1.3 |
 | **Worst case** | **9.6** |
+
+## Update after Gate 1
+
+A full classifier run took 6.5 minutes (mean of nine `gpu_seconds` values in `results/gate1/`), about half the 13.7 minutes estimated from the 200-step timing.
+
+| Work still possible | Hours |
+|---|---:|
+| Gate 1 repeat, 9 runs with set-up | 1.0 |
+| Generator and candidates | 2.1 |
+| Audit classifier, C and D, 7 runs | 0.8 |
+| Set-up and scoring (guess) | 0.5 |
+| Gate 2 fix, if needed | 1.3 |
+| **Worst-case total, including 1.07 used** | **6.8** |
