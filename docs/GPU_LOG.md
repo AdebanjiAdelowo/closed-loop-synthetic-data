@@ -7,6 +7,7 @@ Limit: 15 T4 GPU hours (protocol, section 6). Job time comes from `gpu_seconds` 
 | 2026-12-13 | Timing | `results/timing/` | 0.02 | 0.07 | 0.07 |
 | 2026-12-14 | Gate 1: A, B, E with 3 seeds | `results/gate1/` | 0.98 | 1.00 | 1.07 |
 | 2026-12-14 | Gate 1 repeat, one training track per rare class | `results/gate1-repeat/` | 1.01 | 1.05 | 2.12 |
+| 2026-12-14 | Gate 2: audit classifier, generator, candidates, checks | `results/gate2/` | 2.21 | 2.24 | 4.36 |
 
 ## Estimate from measured timings
 

@@ -1,0 +1,147 @@
+{
+ "stage": "audit",
+ "n_real": 31799,
+ "rare_feedback_accuracy": 100.0,
+ "seconds": 386.0,
+ "gpu_seconds": 386.0,
+ "provenance": {
+  "config": {
+   "split": {
+    "seed": 20261212,
+    "n_classes": 43,
+    "n_rare_classes": 8,
+    "min_tracks_for_rare": 20,
+    "rare_feedback_tracks": 4,
+    "rare_decision_tracks": 4,
+    "rare_train_tracks": 1,
+    "common_holdout_fraction": 0.2
+   },
+   "arms": {
+    "synthetic_budget": 2000,
+    "real_ceiling_budget": 2000
+   },
+   "classifier": {
+    "network": "resnet20",
+    "widths": [
+     16,
+     32,
+     64
+    ],
+    "steps": 10000,
+    "batch_size": 128,
+    "learning_rate": 0.1,
+    "warmup_steps": 500,
+    "schedule": "cosine",
+    "momentum": 0.9,
+    "nesterov": true,
+    "weight_decay": 0.0005,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "audit_seed": 100,
+    "checkpoint": "last",
+    "real_fraction_in_rare_classes": 0.5,
+    "augmentation": {
+     "rotation_degrees": 10,
+     "shift_fraction": 0.1,
+     "scale": [
+      0.9,
+      1.1
+     ],
+     "brightness": [
+      0.7,
+      1.3
+     ],
+     "contrast": [
+      0.7,
+      1.3
+     ],
+     "saturation": [
+      0.7,
+      1.3
+     ],
+     "flips": false,
+     "padding": "reflection"
+    }
+   },
+   "generator": {
+    "base": 64,
+    "mults": [
+     1,
+     2,
+     2
+    ],
+    "blocks_per_level": 2,
+    "dropout": 0.1,
+    "n_train_steps": 1000,
+    "beta_start": 0.0001,
+    "beta_end": 0.02,
+    "steps": 30000,
+    "max_gpu_hours": 5.0,
+    "batch_size": 128,
+    "learning_rate": 0.0002,
+    "warmup_steps": 500,
+    "grad_clip": 1.0,
+    "ema_decay": 0.9995,
+    "label_dropout": 0.1,
+    "class_sampling_power": 0.5,
+    "seed": 0,
+    "checkpoint": "last_ema",
+    "sampler": "ddim",
+    "sampler_steps": 50,
+    "eta": 0.0,
+    "guidance_scale": 1.5
+   },
+   "selection": {
+    "candidates_per_class": 3500,
+    "even_per_class": 250,
+    "min_per_class": 100,
+    "entropy_band": [
+     0.5,
+     0.9
+    ]
+   },
+   "copying": {
+    "reference_pool": "feedback",
+    "reference_percentile": 5,
+    "closest_pairs": 50
+   },
+   "bootstrap": {
+    "resamples": 10000,
+    "interval": 0.95
+   },
+   "gate2_fix": {
+    "recognition": {
+     "guidance_scale": 3.0
+    },
+    "copying": {
+     "steps_factor": 0.5,
+     "dropout": 0.3
+    }
+   },
+   "gates": {
+    "room_points": 5,
+    "recognised_fraction": 0.8,
+    "recognised_classes": 6,
+    "max_copied_fraction": 0.3,
+    "gain_points": 2,
+    "max_overall_drop_points": 0.5,
+    "pivot_spread_points": 20
+   }
+  },
+  "config_sha256": "516527c8774290bedf1ce6a890aed12035a7a0b7833a687ef005aacf73b7e026",
+  "split_sha256": "f9292b4850c5ec9f14ea8be49829ead84907cc04432c6facb223592b2ba160e0",
+  "seed": 100,
+  "git_commit": "40a20e9aa7560cedf18f07cc0a8cebb982bf4ce1",
+  "versions": {
+   "python": "3.13.16",
+   "numpy": "2.1.3",
+   "pillow": "13.0.0",
+   "torch": "2.11.0+cu130",
+   "cuda": "13.0"
+  },
+  "device": "Tesla T4"
+ }
+}
