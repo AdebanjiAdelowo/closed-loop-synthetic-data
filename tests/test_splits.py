@@ -41,7 +41,7 @@ def test_rare_class_counts(split):
     assert len(split["rare_classes"]) == 8
     for c in split["rare_classes"]:
         n = {p: sum(k == c for k, _ in split["tracks"][p]) for p in POOLS}
-        assert n == {"train": 2, "feedback": 4, "decision": 4, "hidden": 15}
+        assert n == {"train": 1, "feedback": 4, "decision": 4, "hidden": 16}
 
 
 def test_every_class_is_trained_steered_and_judged(split):
@@ -54,11 +54,14 @@ def test_split_ignores_input_order_and_depends_on_seed(frames, split):
     assert make_split(frames, CFG["split"] | {"seed": 1}) != split
 
 
-def test_gate_1_change_keeps_held_out_tracks(frames, split):
-    harder = make_split(frames, CFG["split"] | {"rare_train_tracks": 1})
-    assert harder["rare_classes"] == split["rare_classes"]
+def test_gate_1_change_keeps_held_out_tracks(frames):
+    first, repeat = (make_split(frames, CFG["split"] | {"rare_train_tracks": n}) for n in (2, 1))
+    assert repeat["rare_classes"] == first["rare_classes"]
     for pool in ("feedback", "decision"):
-        assert harder["tracks"][pool] == split["tracks"][pool]
+        assert repeat["tracks"][pool] == first["tracks"][pool]
+    moved = [t for t in first["tracks"]["train"] if t not in repeat["tracks"]["train"]]
+    assert [c for c, _ in moved] == first["rare_classes"]
+    assert sorted(first["tracks"]["hidden"] + moved) == sorted(repeat["tracks"]["hidden"])
 
 
 @pytest.mark.parametrize("who", ["A", "B", "C", "D", "E", "generator", "audit"])

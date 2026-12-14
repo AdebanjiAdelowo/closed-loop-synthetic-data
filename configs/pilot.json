@@ -6,7 +6,7 @@
     "min_tracks_for_rare": 20,
     "rare_feedback_tracks": 4,
     "rare_decision_tracks": 4,
-    "rare_train_tracks": 2,
+    "rare_train_tracks": 1,
     "common_holdout_fraction": 0.2
   },
   "arms": {

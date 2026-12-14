@@ -169,3 +169,4 @@ Known weaknesses, accepted before training:
 ## 8. Change log
 
 - **2026-12-13, licence.** No dataset licence is stated by the official source and no reply to an enquiry has been received. Adebanji Adelowo decided to go ahead without a reply: private, non-commercial research use, no redistribution, and no GTSRB images shown publicly. This closes the open item in section 7. No setting or rule changed.
+- **2026-12-14, Gate 1 repeat.** Gate 1 gave E minus B = 3.30 points, below the 5 required (`results/gate1/gate1.json`). As section 5 prescribes, `rare_train_tracks` changes from 2 to 1 for the single repeat, approved by Adebanji Adelowo. One track per rare class moves from train to hidden: train 725 tracks, hidden 335. Rare classes, feedback tracks and decision tracks are unchanged. Sections 2 to 6 describe the first setting. No threshold or other setting changed.

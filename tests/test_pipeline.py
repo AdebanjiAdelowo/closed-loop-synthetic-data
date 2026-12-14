@@ -112,6 +112,6 @@ def test_a_diverged_run_is_recorded_and_raised(run, monkeypatch):
 
 def test_split_and_config_must_agree(tiny, out):
     cfg = json.loads(json.dumps(tiny[2]))
-    cfg["split"]["rare_train_tracks"] = 1
+    cfg["split"]["rare_train_tracks"] += 1
     with pytest.raises(ValueError, match="different config"):
         Run(out, cfg)
