@@ -299,6 +299,7 @@ def test_gate2():
 @pytest.mark.parametrize("c, overall, spread, want", [
     ([82, 82, 82], 95, 0.1, "GO"),
     ([90, 90, 80], 95, 0.1, "STOP"),                                 # not ahead in every seed
+    ([85, 85, 81], 95, 0.1, "STOP"),                                 # ahead in every seed, but under 2 in one
     ([81.9, 81.9, 81.9], 95, 0.2, "PIVOT"),
     ([85, 85, 85], 94.4, 0.1, "STOP"),                               # overall accuracy falls too far
 ])

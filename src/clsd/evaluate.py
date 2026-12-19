@@ -102,7 +102,8 @@ def gate3(runs, recognised, rule) -> dict:
         drop = float(np.mean([b["overall_accuracy"] - x["overall_accuracy"] for x, b in zip(runs[arm], runs["B"])]))
         out["arms"][arm] = {
             "gain_per_seed": gains, "mean_gain": float(np.mean(gains)), "overall_drop": drop,
-            "passes": bool(np.mean(gains) >= rule["gain_points"] - EPS and min(gains) > 0
+            # Protocol 5.3 as ruled on 2026-12-19: at least gain_points on average and in every seed.
+            "passes": bool(np.mean(gains) >= rule["gain_points"] - EPS and min(gains) >= rule["gain_points"] - EPS
                            and drop <= rule["max_overall_drop_points"] + EPS)}
     spread = 100.0 * (max(recognised.values()) - min(recognised.values()))
     out["recognition_spread_points"] = float(spread)
