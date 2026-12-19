@@ -17,7 +17,8 @@ ROOT = Path(__file__).parents[1]
 @pytest.fixture
 def job(tiny, tmp_path):
     cfg = tiny_config()
-    cfg["gates"]["room_points"] = -100                       # untrained networks: Gate 1 has to pass here
+    cfg["gates"].update(room_points=-100, recognised_classes=0,    # untrained networks: Gates 1 and 2 have to
+                        max_copied_fraction=1.0)                   # pass here for the later stages to run
     zipped = tmp_path / "zip/GTSRB/Final_Training/Images"
     shutil.copytree(tiny[0], zipped)
     archive = shutil.make_archive(str(tmp_path / "gtsrb"), "zip", tmp_path / "zip")
@@ -69,6 +70,15 @@ def test_gate_2_job_uses_the_earlier_gate_1_result(job):
     assert json.loads((fixed / "results/visual.json").read_text())["passed"] is False
     assert (fixed / "results/gate2.json").read_bytes() == (out / "results/gate2.json").read_bytes()
     assert (fixed / "results/gate2_copying.json").exists() and (fixed / "figures/closest_feature_copying.png").exists()
+
+    stages_3 = json.loads((ROOT / "kaggle/plans/gate3.json").read_text())["stages"]
+    done, last = job("gate3", stages_3, fixed)
+    assert done.returncode == 0, done.stderr
+    assert json.loads((last / "results/visual_copying.json").read_text())["passed"] is True
+    assert json.loads((last / "results/selection.json").read_text())["fix"] == "copying"
+    assert {json.loads((last / f"results/classifier_{a}_{s}.json").read_text())["n_added"]
+            for a in "CD" for s in "012"} == {12}
+    assert json.loads((last / "results/gate3.json").read_text())["decision"] in ("GO", "PIVOT", "STOP")
 
     other = json.loads((first / "split.json").read_text())
     other["tracks"]["train"].pop()
