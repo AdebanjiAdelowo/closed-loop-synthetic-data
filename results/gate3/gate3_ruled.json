@@ -1,0 +1,52 @@
+{
+ "stage": "gate3_ruled",
+ "arms": {
+  "C": {
+   "gain_per_seed": [
+    1.4583333333333428,
+    8.541666666666686,
+    7.499999999999986
+   ],
+   "mean_gain": 5.833333333333338,
+   "overall_drop": -1.5299145299145305,
+   "passes": false
+  },
+  "D": {
+   "gain_per_seed": [
+    -1.4583333333333286,
+    3.333333333333343,
+    7.8125
+   ],
+   "mean_gain": 3.2291666666666714,
+   "overall_drop": -0.871794871794871,
+   "passes": false
+  }
+ },
+ "recognition_spread_points": 1.7142857142857126,
+ "decision": "STOP",
+ "rule": "GO if C or D beats B by at least gain_points on average and in every seed, and overall accuracy falls by at most max_overall_drop_points (protocol 5.3, ruled on 2026-12-19)",
+ "job_decision": "GO",
+ "gates": {
+  "room_points": 5,
+  "recognised_fraction": 0.8,
+  "recognised_classes": 6,
+  "max_copied_fraction": 0.3,
+  "gain_points": 2,
+  "max_overall_drop_points": 0.5,
+  "pivot_spread_points": 20
+ },
+ "inputs_sha256": {
+  "results/gate1-repeat/classifier_B_0.json": "9089ebe28198387216fb02334c19a7b6d2f111e757e469dae36e13aa195ea337",
+  "results/gate1-repeat/classifier_B_1.json": "574a0cbf0a1f90beb9340efb9e73bb7db3efb9324d954991d5f99e41096e33cc",
+  "results/gate1-repeat/classifier_B_2.json": "dee6c21f444f5af1e57e8352a6cf19418fa1a9ec9785e9602d35fa246a551761",
+  "results/gate3/classifier_C_0.json": "5505bb5c2e9a762891b669fe706f48356a63617db2c29954a2a7fdffe64f3971",
+  "results/gate3/classifier_C_1.json": "c3b2602ed6f7be1104a8ce6e34f6e6653cf42e12a9c8cf5ce48efc0c1b3b8aea",
+  "results/gate3/classifier_C_2.json": "4225f336197850c21ca49666a1265da4d7b71831950604a4ba3767dac792dca8",
+  "results/gate3/classifier_D_0.json": "54b438e5d191f968522d2eace65c124f014369a019a42409857936698da4a0aa",
+  "results/gate3/classifier_D_1.json": "2c25a00d6ea03fa493ae731f00959ebdab222e496420562c4e143e2a9ab485cd",
+  "results/gate3/classifier_D_2.json": "588c626282e3aed2e79ece11699f25233aafdb9377188257457db1fdf281aa49",
+  "results/gate2-fix/gate2_copying.json": "4d4b983cc06003977a0fa6185b7c3c03b85f984831d7beab2e652e18a053f90b",
+  "results/gate3/gate3.json": "924973305ce7aef970d719b78d4e16e6b9787aea08e912d20775fa2ffe27959a"
+ },
+ "git_commit": "6339c99dead10ddaf794a30757cb577255e330f4"
+}
